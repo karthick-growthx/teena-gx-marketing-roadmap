@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>marketing roadmap — for teena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fg: #1a1a1a;
+    --bg: #fff;
+    --accent: #b03a3a;
+    --muted: #9a9a9a;
+    --muted-dark: #6b6b6b;
+    --rule: rgba(0,0,0,0.12);
+    --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  html, body {
+    background: var(--bg);
+    color: var(--fg);
+    margin: 0;
+    padding: 0;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.7;
+    font-weight: 400;
+  }
+  .page {
+    max-width: 660px;
+    margin: 0 auto;
+    padding: 5rem 1.75rem 6rem;
+  }
+  .preamble {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted-dark);
+    letter-spacing: 0.02em;
+    margin: 0 0 2rem;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(2.4rem, 5.5vw, 3.6rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin: 0 0 4.5rem;
+  }
+  h1 em { font-style: italic; font-weight: 300; }
+
+  section { margin-bottom: 4rem; }
+  section:last-of-type { margin-bottom: 0; }
+
+  .section-title {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(1.6rem, 3.5vw, 2rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    margin: 0 0 1.5rem;
+    padding: 0 0 0.75rem;
+    border-bottom: 1px solid var(--fg);
+  }
+  .section-title em { font-style: italic; font-weight: 400; }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  li.item {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 1rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  li.item:last-child { border-bottom: 0; }
+  li.item .num {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    padding-top: 4px;
+  }
+  li.item .body { min-width: 0; }
+  li.item .title {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 1.2rem;
+    line-height: 1.25;
+    letter-spacing: -0.005em;
+  }
+  li.item .title.mono {
+    font-family: var(--mono);
+    font-size: 1.05rem;
+    letter-spacing: 0;
+    font-weight: 500;
+  }
+  li.item .title a {
+    color: var(--fg);
+    text-decoration: none;
+  }
+  li.item .title a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+  }
+  li.item .meta {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0.35rem 0 0;
+  }
+  li.item .desc {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--fg);
+    margin: 0.65rem 0 0;
+    line-height: 1.65;
+  }
+
+  .contents {
+    margin: 0 0 4.5rem;
+  }
+  .contents-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted-dark);
+    font-weight: 500;
+    margin: 0 0 1.25rem;
+    padding: 0 0 0.75rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .contents-list {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+  .contents-list li {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr auto;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .contents-list li:last-child { border-bottom: 0; }
+  .contents-list .num {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+  }
+  .contents-list a {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: var(--fg);
+    text-decoration: none;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.005em;
+  }
+  .contents-list a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .contents-list .count {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+  }
+
+  .signoff {
+    margin-top: 5rem;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted-dark);
+  }
+  .signoff b { color: var(--fg); font-weight: 500; }
+
+  @media (max-width: 520px) {
+    .page { padding: 3.5rem 1.25rem 4.5rem; }
+    li.item {
+      grid-template-columns: 2rem 1fr;
+      gap: 0.75rem;
+    }
+    body { font-size: 13.5px; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <p class="preamble">for teena · from karthick · may 2026</p>
+  <h1>do the <em>unsexy</em><br>learning first.</h1>
+
+  <nav class="contents" aria-label="contents">
+    <div class="contents-label">contents</div>
+    <ul class="contents-list">
+      <li>
+        <div class="num">01</div>
+        <a href="#start-here">start here</a>
+        <div class="count">3 items</div>
+      </li>
+      <li>
+        <div class="num">02</div>
+        <a href="#channel-depth">channel depth · foundations</a>
+        <div class="count">9 items</div>
+      </li>
+      <li>
+        <div class="num">03</div>
+        <a href="#strategic-layer">strategic layer · lx</a>
+        <div class="count">5 items</div>
+      </li>
+      <li>
+        <div class="num">04</div>
+        <a href="#deepdives">deepdives · masterclasses</a>
+        <div class="count">19 items</div>
+      </li>
+      <li>
+        <div class="num">05</div>
+        <a href="#interview-prep">interview prep</a>
+        <div class="count">5 items</div>
+      </li>
+      <li>
+        <div class="num">06</div>
+        <a href="#slack">slack channels</a>
+        <div class="count">3 items</div>
+      </li>
+    </ul>
+  </nav>
+
+  <section id="start-here">
+    <h2 class="section-title">start here.</h2>
+    <ul>
+      <li class="item">
+        <div class="num">01</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/paid-marketing">Paid Marketing</a></div>
+          <div class="meta">foundations · 11 modules</div>
+          <div class="desc">paid marketing fundamentals. channel mechanics for meta and google. tracking. optimisation.</div>
+        </div>
+      </li>
+      <li class="item">
+        <div class="num">02</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/brand-led-growth">Brand Led Growth</a></div>
+          <div class="meta">lx · 15 modules</div>
+          <div class="desc">approaching brand led growth. building your brand footprint. case study breakdowns of netflix india, even, and licious.</div>
+        </div>
+      </li>
+      <li class="item">
+        <div class="num">03</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/digital-marketing-manager">Crack the Digital Marketing Manager Interview</a></div>
+          <div class="meta">talent · 29 modules</div>
+          <div class="desc">is this the right role. finding opportunities. what hiring managers look for. how to get shortlisted. cracking the interview. handling offers. plus a gpt-powered prep lab.</div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="channel-depth">
+    <h2 class="section-title">channel depth · foundations.</h2>
+    <ul>
+      <li class="item">
+        <div class="num">01</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/seo-foundations">SEO</a></div>
+          <div class="meta">19 modules</div>
+          <div class="desc">keywords. content. technical seo. tracking. plus a dedicated module on how ai search and llms are reshaping rankings.</div>
+        </div>
+      </li>
+      <li class="item">
+        <div class="num">02</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/email-marketing">Email Marketing</a></div>
+          <div class="meta">12 modules</div>
+          <div class="desc">setting goals. list hygiene. end-to-end campaign design. testing and analysis. the 0 → 1 playbook for email as a channel.</div>
+        </div>
+      </li>
+      <li class="item">
+        <div class="num">03</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/resources/mastering_app_store_optimization__the_ultimate_aso_guide_with_abhishek_patil_2ycx2">App Store Optimisation</a></div>
+          <div class="meta">79 min · abhishek patil</div>
+          <div class="desc">a deep masterclass with abhishek patil on aso end-to-end. understanding the importance of app store visibility. solving for discovery and conversion. driving meaningful growth from the store, not just the funnel.</div>
+        </div>
+      </li>
+      <li class="item">
+        <div class="num">04</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/account_based_marketing">Account Based Marketing</a></div>
+          <div class="meta">9 modules</div>
+          <div class="desc">abm foundations. building an abm strategy. deploying it. integrating abm into b2b marketing ops to drive revenue.</div>
+        </div>
+      </li>
+      <li class="item">
+        <div class="num">05</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/cohort_analysis">Cohort Analysis</a></div>
+          <div class="meta">8 modules</div>
+          <div class="desc">what cohorts are. how to perform analysis. line graphs and root-cause. common pitfalls. retention and acquisition in one frame.</div>
+        </div>
+      </li>
+      <li class="item">
+        <div class="num">06</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/brand-attribution">Brand Attribution</a></div>
+          <div class="meta">6 modules</div>
+          <div class="desc">brand okrs. short, mid, and long-term brand metrics. running brand lift studies. measuring brand in a structured way.</div>
+        </div>
+      </li>
+      <li class="item">
+        <div class="num">07</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/influence-selection">Influence Selection</a></div>
+          <div class="meta">5 modules</div>
+          <div class="desc">designing an influence framework around your brand. choosing the right 3rd party influencers. maximising roi from influence.</div>
+        </div>
+      </li>
+      <li class="item">
+        <div class="num">08</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/monetisation-foundation">Monetisation</a></div>
+          <div class="meta">12 modules</div>
+          <div class="desc">solving free-to-paid conversion. growing arpu. a deep spotify case study. monetisation problems at work and the playbooks to fix them.</div>
+        </div>
+      </li>
+      <li class="item">
+        <div class="num">09</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/founder-branding">Founder Branding</a></div>
+          <div class="meta">10 modules</div>
+          <div class="desc">setting up founder profiles. content writing. laws of platforms and engagement metrics. founder-first brand to hire and convert.</div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="strategic-layer">
+    <h2 class="section-title">strategic layer · lx.</h2>
+    <ul>
+      <li class="item">
+        <div class="num">01</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/644382bf66c265d7f22cb2d2">Advanced Growth Strategy</a></div>
+          <div class="meta">58 modules · flagship · 8 weeks</div>
+          <div class="desc">growthx's flagship program. acquisition. onboarding. engagement and retention. monetisation. growth process. capstone.</div>
+        </div>
+      </li>
+      <li class="item">
+        <div class="num">02</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/data-led-growth">Data Led Growth</a></div>
+          <div class="meta">12 modules</div>
+          <div class="desc">the craft framework. diagnosing rate and mix. bridge to 100%. experimentation design. root-cause analysis for revenue impact.</div>
+        </div>
+      </li>
+      <li class="item">
+        <div class="num">03</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/growth-modelling">Growth Model Design</a></div>
+          <div class="meta">9 modules</div>
+          <div class="desc">the framework to growth modelling. case studies. break your north star metric into the input levers you can actually move.</div>
+        </div>
+      </li>
+      <li class="item">
+        <div class="num">04</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/event-led-growth">Event Led Growth</a></div>
+          <div class="meta">48 modules</div>
+          <div class="desc">framework to event led growth. case study breakdowns of infeedo, deel, and miro. designing events that drive revenue, not just attendance.</div>
+        </div>
+      </li>
+      <li class="item">
+        <div class="num">05</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/partnership-led-growth">Partnership Led Growth</a></div>
+          <div class="meta">27 modules</div>
+          <div class="desc">framework to product integrations. framework to channel partnerships. driving revenue through partnerships, not just paid acquisition.</div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="deepdives">
+    <h2 class="section-title">deepdives · masterclasses.</h2>
+    <ul>
+      <li class="item">
+        <div class="num">01</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/resource-directory/performance_marketing_for_scale_knek5">Performance Marketing for Scale</a></div>
+          <div class="meta">93 min</div>
+          <div class="desc">performance marketing across stages of a company. how the media mix shifts from early to scaled. how senior leaders actually think about paid at scale.</div>
+        </div>
+      </li>
+      <li class="item">
+        <div class="num">02</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/resource-directory/cracking_paid_ads_for_b2b_saas_growth__8c7tb">Cracking Paid Ads for B2B SaaS Growth</a></div>
+          <div class="meta">88 min</div>
+          <div class="desc">testing and iterating to find channel-market fit. managing diminishing returns on paid. paid ads when the buying cycle is long.</div>
+        </div>
+      </li>
+      <li class="item">
+        <div class="num">03</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/resource-directory/consumer_intimacy___insights_for_growth_kecas">Mastering Consumer Intimacy &amp; Insights for Growth</a></div>
+          <div class="meta">75 min · anup, ashwath, naggappan</div>
+          <div class="desc">with anup (head of user research, swiggy), ashwath (ex-cgmo swiggy, ex-hul), and naggappan (product lead, paytm). building deep consumer understanding. raw data to insights to 'aha' moments.</div>
+        </div>
+      </li>
+      <li class="item">
+        <div class="num">04</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/resource-directory/unlocking_data_driven_growth__insights_with_tanmay_nagori_d9fk1">Data-Driven Growth for Scale</a></div>
+          <div class="meta">60 min · tanmay nagori, ex-cred</div>
+          <div class="desc">with tanmay nagori, ex-growth leader at cred. identifying what data can unlock. evaluating deviations, finding input levers, running experiments. real lessons from cred's growth journey.</div>
+        </div>
+      </li>
+      <li class="item">
+        <div class="num">05</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/resource-directory/creative_strategy_2fv77">How to Build a Creative Strategy</a></div>
+          <div class="meta">100 min</div>
+          <div class="desc">defining brand positioning. creating differentiation. building a creative strategy that drives measurable growth.</div>
+        </div>
+      </li>
+      <li class="item">
+        <div class="num">06</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/resource-directory/launching_a_brand_campaign_c1hqe">How to Launch a Brand Campaign</a></div>
+          <div class="meta">99 min</div>
+          <div class="desc">building a marketing calendar. structuring brand campaigns end-to-end. concept to execution to measurement.</div>
+        </div>
+      </li>
+      <li class="item">
+        <div class="num">07</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/resources/measuring_brand_campaigns_517p6">Measuring Brand Campaigns</a></div>
+          <div class="meta">107 min</div>
+          <div class="desc">defining brand okrs. translating business goals to brand metrics.</div>
+        </div>
+      </li>
+      <li class="item">
+        <div class="num">08</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/resource-directory/brand_to_business__unlocking_growth_with_swati_mohan_l55p6">Brand-Driven Growth with Swati Mohan</a></div>
+          <div class="meta">61 min</div>
+          <div class="desc">turning brand into a business growth engine. how senior leaders use brand to drive measurable revenue.</div>
+        </div>
+      </li>
+      <li class="item">
+        <div class="num">09</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/resource-directory/should_b2b_companies_run_ipl_ads__1wr7p">Should B2B Companies Run IPL Ads?</a></div>
+          <div class="meta">53 min · shreyas, plum</div>
+          <div class="desc">with shreyas, sr. director marketing at plum. calculating the value of branding at every stage of the funnel. navigating b2b vs b2c.</div>
+        </div>
+      </li>
+      <li class="item">
+        <div class="num">10</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/resource-directory/cracking_content_marketing__inside_the_finshots_playbook_with_shrehith_8h1hp">Cracking Content Marketing — Finshots' Shrehith</a></div>
+          <div class="meta">63 min</div>
+          <div class="desc">building, distributing, monetising content. the playbook behind finshots, one of india's biggest indie newsletters.</div>
+        </div>
+      </li>
+      <li class="item">
+        <div class="num">11</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/resource-directory/mastering_product_copywriting_with_apoorv_sharma_49jmi">Mastering Product Copywriting</a></div>
+          <div class="meta">50 min · apoorv sharma</div>
+          <div class="desc">with apoorv sharma, cmo at allen, ex-apple, amazon, flipkart. turning vague briefs into compelling copy that works across platforms.</div>
+        </div>
+      </li>
+      <li class="item">
+        <div class="num">12</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/resource-directory/ai_seo_9m11m">Rank Higher with AI-Driven SEO</a></div>
+          <div class="meta">95 min · nathan gotch</div>
+          <div class="desc">with nathan gotch (gotch seo academy). making your brand show up in ai-powered search results. building the local presence and brand foundation ai trusts. a clear plan you can act on tomorrow.</div>
+        </div>
+      </li>
+      <li class="item">
+        <div class="num">13</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/resource-directory/genai_seo_masterclass___ranking_higher_on_llms_9wpma">GenAI SEO Masterclass — Ranking Higher on LLMs</a></div>
+          <div class="meta">82 min · geo</div>
+          <div class="desc">how ai search is changing brand discovery. why geo targeting matters. how to actually show up inside ai-powered answers.</div>
+        </div>
+      </li>
+      <li class="item">
+        <div class="num">14</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/resource-directory/the_10x_ai_generalist_playbook___aeo_scorecard_build_hs8ha">The 10x AI Generalist Playbook + AEO Scorecard Build</a></div>
+          <div class="meta">86 min · aeo</div>
+          <div class="desc">hands-on build-along. how ai generalists build internal tools. you walk away with an aeo scorecard for your own brand.</div>
+        </div>
+      </li>
+      <li class="item">
+        <div class="num">15</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/resource-directory/mastering_app_store_optimization__the_ultimate_aso_guide_with_abhishek_patil_2ycx2">Deep Dive into App Store Optimisation</a></div>
+          <div class="meta">79 min · abhishek patil</div>
+          <div class="desc">the ultimate aso guide with abhishek patil. driving meaningful growth through app store visibility and conversion.</div>
+        </div>
+      </li>
+      <li class="item">
+        <div class="num">16</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/resource-directory/youtube_for_brands_54k8y">How to Crack YouTube for Brands</a></div>
+          <div class="meta">93 min</div>
+          <div class="desc">the youtube algorithm. building a scalable content strategy. youtube as a brand growth lever.</div>
+        </div>
+      </li>
+      <li class="item">
+        <div class="num">17</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/resource-directory/mastering_offline_event_marketing__insights_from_muthulakshmi_subbiah_6kl4j">Mastering Offline Event Marketing</a></div>
+          <div class="meta">65 min · muthulakshmi subbiah, wingify</div>
+          <div class="desc">with muthulakshmi subbiah, head of regional marketing apac at wingify. event purpose, validation, positioning. offline events that drive brand and pipeline.</div>
+        </div>
+      </li>
+      <li class="item">
+        <div class="num">18</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/64e373f80e8cd1d7844c0b28/67125d07682df3be1be7a436">How Leaders Made It to the Top in Marketing</a></div>
+          <div class="meta">path to cmo · deep dive</div>
+          <div class="desc">how senior marketers actually got there. what they did, what they avoided, where they invested their time at each career stage.</div>
+        </div>
+      </li>
+      <li class="item">
+        <div class="num">19</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/resource-directory/marketing_in_2025__fundamentals__ai___career_growth_dgitz">Marketing in 2025: Fundamentals, AI &amp; Career Growth</a></div>
+          <div class="meta">88 min</div>
+          <div class="desc">how marketing is evolving in 2025. where ai fits in the funnel. how to build your marketing career today.</div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="interview-prep">
+    <h2 class="section-title">interview prep.</h2>
+    <ul>
+      <li class="item">
+        <div class="num">01</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/crack-marketing-roles">Crack Marketing Roles</a></div>
+          <div class="meta">78 modules · flagship</div>
+          <div class="desc">understanding the marketing function. building your resume, portfolio, and linkedin. cracking round 1. tackling assignments. technical rounds — guesstimate, gtm strategy, product metrics, rca. behavioural round. salary negotiation.</div>
+        </div>
+      </li>
+      <li class="item">
+        <div class="num">02</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/product-marketing-manager">Product Marketing Manager</a></div>
+          <div class="meta">27 modules</div>
+          <div class="desc">what pmms do and where they sit in a company. is the role right for you. how pmm careers grow. how to get shortlisted. acing the interview rounds.</div>
+        </div>
+      </li>
+      <li class="item">
+        <div class="num">03</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/build-proof-of-work">Build Proof of Work</a></div>
+          <div class="meta">14 modules</div>
+          <div class="desc">understanding the company and its users. reading the market landscape. solving the right problem. adding visuals. defining impact through metrics. packaging and distributing what you build.</div>
+        </div>
+      </li>
+      <li class="item">
+        <div class="num">04</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/learn/personal-brand">LinkedIn for Personal Branding</a></div>
+          <div class="meta">7 modules</div>
+          <div class="desc">defining your brand persona. linkedin content strategy. best practices. attracting opportunities through linkedin. pairs with the #linkedin-streak channel for daily reps.</div>
+        </div>
+      </li>
+      <li class="item">
+        <div class="num">05</div>
+        <div class="body">
+          <div class="title"><a href="https://growthx.club/jobs?jobId=69ba6977b97e927a4d88de6c">Job Board</a></div>
+          <div class="meta">tool</div>
+          <div class="desc">curated high-paying roles in product, growth, marketing, and strategy. open jobs, updated regularly.</div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="slack">
+    <h2 class="section-title">slack channels.</h2>
+    <ul>
+      <li class="item">
+        <div class="num">01</div>
+        <div class="body">
+          <div class="title mono">#member-connect</div>
+          <div class="meta">the main one</div>
+          <div class="desc">highest density of marketing conversation on the workspace. d2c strategy. meta and google ad debugging. amazon vs flipkart tradeoffs. hiring asks. best place to also ask for newsletter and community recs on meta algorithm and shopify updates.</div>
+        </div>
+      </li>
+      <li class="item">
+        <div class="num">02</div>
+        <div class="body">
+          <div class="title mono">#b2b_saas_marketers</div>
+          <div class="meta">niche channel</div>
+          <div class="desc">lower volume, b2b saas marketers helping each other on meta and google ad setups, pixel/event tracking, gtm validation, and conversion experiments.</div>
+        </div>
+      </li>
+      <li class="item">
+        <div class="num">03</div>
+        <div class="body">
+          <div class="title mono">#linkedin-streak</div>
+          <div class="meta">daily writing</div>
+          <div class="desc">members ship a linkedin post here every weekday and tag the channel.</div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <p class="signoff">— <b>karthick</b></p>
+
+</main>
+</body>
+</html>
